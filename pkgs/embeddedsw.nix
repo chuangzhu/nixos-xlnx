@@ -8,7 +8,7 @@
   ninja,
   linkFarm,
   sdtDir ? null,
-  xlnxVersion ? "2025.1",
+  xlnxVersion ? "2026.2",
 }:
 
 let
@@ -20,9 +20,18 @@ let
       {
         "2024.1" = "sha256-vh7tdHNd3miDZplTiRP8UWhQ/HLrjMcbQXCJjTO4p9o=";
         "2025.1" = "sha256-PK8u/9zP5mVAmq4CQDRrA0dH0F7rYwJY465+7FzSHjA=";
+        "2026.2" = "sha256-hKXrIHCP9SMWtqlmPeHz6NojpiMk9DE66aQuMEBz+9I=";
       }
       .${xlnxVersion};
   };
+
+  xlnxVersionLibmetal =
+    {
+      "2024.1" = "2024.1";
+      "2025.1" = "2025.1";
+      "2026.2" = "2026.1.1";
+    }
+    .${xlnxVersion};
 
   libmetal = stdenvNoCC.mkDerivation {
     name = "libmetal";
@@ -31,13 +40,14 @@ let
     src = fetchFromGitHub {
       owner = "Xilinx"; # OpenAMP
       repo = "libmetal";
-      rev = "xilinx_v${xlnxVersion}";
+      rev = "xilinx_v${xlnxVersionLibmetal}";
       hash =
         {
           "2024.1" = "sha256-GNOVRbn5MfwUKpZl4cVUBAykH6YZjTXNi1Az7dj5Ez8=";
           "2025.1" = "sha256-gzTIM8rGpKH0pPaJx+8/PDII+ZFCA0DiVaOagN30Gy4=";
+          "2026.1.1" = "sha256-7NtTDy6mRvU7ZmTlfHXGHjyJW3AxVSUUUWK8CXFbX+Y=";
         }
-        .${xlnxVersion};
+        .${xlnxVersionLibmetal};
     };
 
     dontBuild = true;
@@ -99,7 +109,7 @@ let
           find \( -name '*CMakeLists.txt' -o -name '*.cmake' \) -exec \
             sed -i 's/cmake_minimum_required *(VERSION .*)/cmake_minimum_required(VERSION 3.15)/' {} +
         ''
-        + lib.optionalString (lib.versionAtLeast xlnxVersion "2025.1") ''
+        + lib.optionalString (xlnxVersion == "2025.1") ''
           substituteInPlace scripts/pyesw/repo.py --replace-fail "resolve_paths([shell_esw_repo])" 'resolve_paths({"set_repo_path": [shell_esw_repo]})'
         ''
         + postPatch;
