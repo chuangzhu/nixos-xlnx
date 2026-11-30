@@ -13,6 +13,7 @@
       type = lib.types.enum [
         "2024.1"
         "2025.1"
+        "2026.2"
       ];
       description = ''
         Xilinx Vivado Design Suite version of your hardware design.
