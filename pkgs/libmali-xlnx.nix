@@ -7,7 +7,7 @@
   wayland,
   stdenv,
   xorg,
-  xlnxVersion ? "2025.1",
+  xlnxVersion ? "2026.2",
 }:
 
 let
@@ -37,6 +37,7 @@ let
           {
             "2024.1" = "sha256-xUJM3BIqEeSVX6hgxRHCwdutS8zYM/1t9UVnv7EatZU=";
             "2025.1" = "sha256-VHLsMETEuZZslnscUDH858cwOPFxgqBEGPmNSXPuaSM=";
+            "2026.2" = "sha256-PGKvQuCR5+5EpI73g5Kp093IqXwaT8EBM1hb4/Eyx2U=";
           }
           .${xlnxVersion};
       };
