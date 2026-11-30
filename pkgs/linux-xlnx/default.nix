@@ -70,7 +70,6 @@ buildLinux (
         DRM_XLNX_BRIDGE = yes; # DRM_XLNX uses xlnx_bridge_helper_init
         USB_XHCI_PLATFORM = no; # USB_XHCI_PLATFORM uses dwc3_host_wakeup_capable
         USB_XHCI_HCD = no;
-        USB_DWC3 = no;
         USB_CDNS_SUPPORT = no;
       }
       // lib.optionalAttrs stdenv.is32bit {
