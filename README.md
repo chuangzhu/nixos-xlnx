@@ -32,9 +32,18 @@ Since Vivado 2024.1, FSBL and PMUFW can be built from source using the system-de
 
 After finishing your hardware design in Vivado, choose `File > Export > Export Hardware...`. Make sure you selected `Include bitstream`. Save the XSA file. Run [`scripts/gendt.tcl`](./scripts/gendt.tcl) to generate the device-tree and system-device-tree:
 
+** Vivado 2026.2 and newer **
+
 ```bash
-git clone https://github.com/Xilinx/device-tree-xlnx ~/.cache/device-tree-xlnx -b xilinx_v2024.1 --depth 1
-source /installation/path/to/Vivado/2024.1/settings64.sh
+source /installation/path/to/Vivado/2026.2/settings64.sh
+./scripts/gendt.sh vivado_exported.xsa ./output/directory/ zynqmp  # Or "zynq" for Zynq 7000
+```
+
+** Vivado versions prior to 2026.2 **
+
+```bash
+git clone https://github.com/Xilinx/device-tree-xlnx ~/.cache/device-tree-xlnx -b xilinx_v2025.1 --depth 1
+source /installation/path/to/Vivado/2025.1/settings64.sh
 ./scripts/gendt.tcl vivado_exported.xsa ./output/directory/ -platform zynqmp  # Or "zynq" for Zynq 7000
 ```
 
