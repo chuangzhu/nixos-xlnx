@@ -5,7 +5,7 @@
   buildArmTrustedFirmware,
   openssl,
   unfreeIncludeHDCPBlob ? false,
-  xlnxVersion ? "2025.1",
+  xlnxVersion ? "2026.2",
 }:
 
 let
@@ -13,6 +13,7 @@ let
     {
       "2024.1" = "2.10";
       "2025.1" = "2.12";
+      "2026.2" = "2.14";
     }
     .${xlnxVersion};
 in
@@ -27,6 +28,7 @@ in
       {
         "2024.1" = "sha256-XEFHS2hZWdJEB7b0Zdci/PtNc7csn+zQWljiG9Tx0mM=";
         "2025.1" = "sha256-HIqfsenTlAU+e3SmKfHZNLrPDcUZIWF222Ur0BYS7zc=";
+        "2026.2" = "sha256-DYM6xBIKnRrxdOA2MIWns02LJI5GUa9ZJ5hphfD82m8=";
       }
       .${xlnxVersion};
   };
