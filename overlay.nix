@@ -1,5 +1,5 @@
 {
-  xlnxVersion ? "2025.1",
+  xlnxVersion ? "2026.2",
 }:
 final: prev: {
 

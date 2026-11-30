@@ -7,10 +7,15 @@
     in
     {
       overlays = {
+        xlnx2026_2 = import ./overlay.nix { xlnxVersion = "2026.2"; };
         xlnx2025_1 = import ./overlay.nix { xlnxVersion = "2025.1"; };
         xlnx2024_1 = import ./overlay.nix { xlnxVersion = "2024.1"; };
       };
       legacyPackages = forAllSystems (system: {
+        xlnx2026_2 = import nixpkgs {
+          inherit system;
+          overlays = [ self.overlays.xlnx2026_2 ];
+        };
         xlnx2025_1 = import nixpkgs {
           inherit system;
           overlays = [ self.overlays.xlnx2025_1 ];
