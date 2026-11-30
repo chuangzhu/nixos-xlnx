@@ -89,7 +89,7 @@ Vivado only knows your PL/PS configuration *inside the SoC*. Therefore, the gene
 
 ```bash
 nix build .#nixosConfigurations.zynqmpboard.config.system.build.sdImage -vL
-zstdcat ./result/nixos-sd-image-24.05.20231222.6df37dc-aarch64-linux.img.zst | sudo dd of=/dev/mmcblk0 status=progress
+sudo dd if=./result/nixos-sd-image-*.img of=/dev/mmcblk0 status=progress
 ```
 
 ## Deploy to running systems
