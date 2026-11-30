@@ -34,7 +34,7 @@
 
     boot.kernelPackages = lib.mkDefault pkgs."linuxPackages_${config.hardware.zynq.platform}";
 
-    boot.kernelParams = lib.mkDefault [
+    boot.kernelParams = [
       "earlycon"
       "console=ttyPS0,115200n8"
     ];
