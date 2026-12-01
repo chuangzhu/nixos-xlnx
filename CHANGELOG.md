@@ -1,3 +1,8 @@
+## [next]
+
+* The default Nixpkgs pin is upgraded to `nixos-26.05`.
+* Added support for Vivado 2026.2 with new lopper workflow
+
 ## [20260124.ab3cf41]
 
 [20260124.ab3cf41]: https://github.com/chuangzhu/nixos-xlnx/tree/ab3cf41e0af6485c39bc7b1535850d4d2605ddce
