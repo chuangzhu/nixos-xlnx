@@ -17,6 +17,7 @@
 
   config = {
     sdImage = {
+      compressImage = lib.mkDefault false;
       # Depending on the FSBL setup, BOOT.BIN can be quite large
       firmwareSize = 100;
       populateFirmwareCommands = ''

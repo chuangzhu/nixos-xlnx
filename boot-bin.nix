@@ -100,10 +100,19 @@ in
     dtb = lib.mkOption {
       type = lib.types.path;
       defaultText = lib.literalMD "built from {option}`hardware.zynq.dtDir`";
-      default = pkgs.runCommandCC "system.dtb" { nativeBuildInputs = [ pkgs.dtc ]; } ''
-        ${pkgs.stdenv.cc.targetPrefix}cpp -nostdinc -undef -x assembler-with-cpp ${cfg.dtDir}/system-top.dts -isystem ${cfg.dtDir}/include -o combined.dts
-        dtc -@ -I dts -O dtb combined.dts -o $out
-      '';
+      default =
+        if lib.versionAtLeast cfg.xlnxVersion "2026.2"
+        then
+          # lopper workflow produces a single flat system.dts
+          pkgs.runCommandCC "system.dtb" { nativeBuildInputs = [ pkgs.dtc ]; } ''
+            dtc -@ -I dts -O dtb ${config.hardware.zynq.dtDir}/system.dts -o $out
+          ''
+        else
+          # old workflow produces a system-top.dts that needs pre-processing
+          pkgs.runCommandCC "system.dtb" { nativeBuildInputs = [ pkgs.dtc ]; } ''
+            ${pkgs.stdenv.cc.targetPrefix}cpp -nostdinc -undef -x assembler-with-cpp ${cfg.dtDir}/system-top.dts -isystem ${cfg.dtDir}/include -o combined.dts
+            dtc -@ -I dts -O dtb combined.dts -o $out
+          '';
       example = lib.literalExpression "./firmware/system.dtb";
       description = ''
         Nixos-xlnx uses this for {option}`hardware.deviceTree.dtbSource`.

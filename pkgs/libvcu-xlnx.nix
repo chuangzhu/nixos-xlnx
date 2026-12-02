@@ -2,7 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  xlnxVersion ? "2025.1",
+  xlnxVersion ? "2026.2",
 }:
 
 stdenv.mkDerivation rec {
@@ -17,6 +17,7 @@ stdenv.mkDerivation rec {
       {
         "2024.1" = "sha256-vLbzJktS7RFvPCpkNG07puSUxvd0yoe2R2rsltp77sE=";
         "2025.1" = "sha256-/BVv4sXTxVhfJaHdDqaIYqR9Yjb2y/v8sR512nbE9uI=";
+        "2026.2" = "sha256-rRPBVgjiskwyqFndN6iVw2WhvVP49Fx9ID2uFPodOss=";
       }
       .${xlnxVersion};
   };
@@ -35,6 +36,9 @@ stdenv.mkDerivation rec {
   ''
   + lib.optionalString (lib.versionOlder version "2023.2") ''
     install -Dm755 bin/ctrlsw_{en,de}coder -t $out/bin/
+  ''
+  + lib.optionalString (lib.versionAtLeast version "2026.2") ''
+    mv $out/bin/include $out/include
   '';
 
   meta = with lib; {

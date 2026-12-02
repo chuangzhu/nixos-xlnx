@@ -1,5 +1,5 @@
 {
-  xlnxVersion ? "2025.1",
+  xlnxVersion ? "2026.2",
 }:
 final: prev: {
 
@@ -76,6 +76,7 @@ final: prev: {
         {
           "2024.1" = "sha256-/gNAqjwfaD2NWxs2536XGv8g2IyRcQRHzgLcnCr4a34=";
           "2025.1" = "sha256-VMmqNaptD6pEJDVSmmOvHcEl+5WUfwZMwxDoaiDPdxg=";
+          "2026.2" = "sha256-OWevI0fckwRmEnezKIbPu9gR1Ku2aVgZeyItehnEQ3g=";
         }
         .${xlnxVersion};
     };

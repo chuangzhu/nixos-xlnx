@@ -3,7 +3,7 @@
   stdenv,
   fetchFromGitHub,
   libvcu-xlnx,
-  xlnxVersion ? "2025.1",
+  xlnxVersion ? "2026.2",
 }:
 
 stdenv.mkDerivation rec {
@@ -18,6 +18,7 @@ stdenv.mkDerivation rec {
       {
         "2024.1" = "sha256-mqD0F2V/kh5NzpkniHcCcclJ7Suzgn67+Kf4UAQAK7E=";
         "2025.1" = "sha256-lgmuEVWMZuR1ySu4ypvahDcBlwOVOAcChQOxyZg9j5A=";
+        "2026.2" = "sha256-kKy8iUJ66YiUcaUVdj4218Pkz7jhr8Vz49rFg4bdQlw=";
       }
       .${xlnxVersion};
   };

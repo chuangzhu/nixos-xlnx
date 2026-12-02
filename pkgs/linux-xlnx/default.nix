@@ -1,11 +1,12 @@
 {
   lib,
   buildLinux,
+  fetchpatch,
   fetchFromGitHub,
   stdenv,
   defconfig ? "xilinx_defconfig",
   kernelPatches ? [ ],
-  xlnxVersion ? "2025.1",
+  xlnxVersion ? "2026.2",
   ...
 }@args:
 
@@ -19,6 +20,7 @@ let
       # "2023.2" = "6.1.30";
       "2024.1" = "6.6.10";
       "2025.1" = "6.12.60";
+      "2026.2" = "6.18.0";
     }
     .${xlnxVersion} or throwVersion;
 
@@ -42,6 +44,7 @@ buildLinux (
           "2023.2" = "a19da02cf5b44420ec6afb1eef348c21d9e8cda2"; # xlnx_rebase_v6.1_LTS
           "2024.1" = "xlnx_rebase_v6.6_LTS_2024.1";
           "2025.1" = "xlnx_rebase_v6.12_LTS_2025.1_update_merge_6.12.60";
+          "2026.2" = "xilinx_v2026.2";
         }
         .${xlnxVersion};
       hash =
@@ -50,6 +53,7 @@ buildLinux (
           "2023.2" = "sha256-gYZQLauQ/Sa2AnJdLdcWKwfQqDqctmllMDj0Rjz3qm8=";
           "2024.1" = "sha256-tfpNLRtC9OQZfWaLkaGM42bqhLICDPeT5AoE271p3a0=";
           "2025.1" = "sha256-O7gN30s35tVYfhdKaGQ5z1AR19NMsYz5LtrXt8fSgzc=";
+          "2026.2" = "sha256-P2kTMME32dXHF4l6s6PXA211thZoRetmdWX5dJfRILs=";
         }
         .${xlnxVersion};
     };
@@ -66,7 +70,6 @@ buildLinux (
         DRM_XLNX_BRIDGE = yes; # DRM_XLNX uses xlnx_bridge_helper_init
         USB_XHCI_PLATFORM = no; # USB_XHCI_PLATFORM uses dwc3_host_wakeup_capable
         USB_XHCI_HCD = no;
-        USB_DWC3 = no;
         USB_CDNS_SUPPORT = no;
       }
       // lib.optionalAttrs stdenv.is32bit {
@@ -116,10 +119,23 @@ buildLinux (
         #   # ERROR: modpost: "__aeabi_ldivmod" [drivers/clk/clk-xlnx-clock-wizard.ko] undefined!
         #   { name = "fix-various-xilinx-modules-div64"; patch = ./fix-various-xilinx-modules-div64.patch; }
       ]
-      ++ lib.optionals (lib.versionAtLeast version "6.12.0-xilinx-v2025.1") [
+      # not needed for 6.18.0-xilinx-v2026.2
+      ++ lib.optionals (version == "6.12.0-xilinx-v2025.1") [
         {
           name = "fix-pl_disp-fortify";
           patch = ./2025.1/fix-pl_disp-fortify.patch;
+        }
+      ]
+      ++ lib.optionals (lib.versionAtLeast xlnxVersion "6.18.0-xilinx-v2026.2") [
+        # RUSTC L rust/kernel.o
+        # error[E0310]: the parameter type T may not live long enough
+        #   --> ../rust/kernel/irq/request.rs:266:43
+        { name = "rust-lifetime";
+          patch = fetchpatch {
+            name = "rust-lifetime.patch";
+            url = "https://github.com/torvalds/linux/commit/621609f1e5ca43a75edd497dd1c28bd84aa66433.patch";
+            hash = "sha256-78Nv3P2sWjGwpmHdUPbo6EAmcI6wthMRsmLpOKM8oCM=";
+          };
         }
       ]
       ++ kernelPatches;

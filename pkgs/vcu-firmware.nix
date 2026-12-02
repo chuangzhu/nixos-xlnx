@@ -2,7 +2,7 @@
   lib,
   stdenvNoCC,
   fetchFromGitHub,
-  xlnxVersion ? "2025.1",
+  xlnxVersion ? "2026.2",
 }:
 
 stdenvNoCC.mkDerivation (finalAttrs: {
@@ -17,6 +17,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       {
         "2024.1" = "sha256-P0aYkARGULzoLHj5DAict6Hg0goeWgeRzWzV5/nHzAw=";
         "2025.1" = "sha256-zWjjTUjIo9Aus0ltRESmCcxQ2zGBCVgXMKDTssGfZqQ=";
+        "2026.2" = "sha256-zzjjTzzzo9Aus0ltRESmCcxQ2zGBCVgXMKDTssGfZqQ=";
       }
       .${xlnxVersion};
   };

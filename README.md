@@ -32,9 +32,18 @@ Since Vivado 2024.1, FSBL and PMUFW can be built from source using the system-de
 
 After finishing your hardware design in Vivado, choose `File > Export > Export Hardware...`. Make sure you selected `Include bitstream`. Save the XSA file. Run [`scripts/gendt.tcl`](./scripts/gendt.tcl) to generate the device-tree and system-device-tree:
 
+** Vivado 2026.2 and newer **
+
 ```bash
-git clone https://github.com/Xilinx/device-tree-xlnx ~/.cache/device-tree-xlnx -b xilinx_v2024.1 --depth 1
-source /installation/path/to/Vivado/2024.1/settings64.sh
+source /installation/path/to/Vivado/2026.2/settings64.sh
+./scripts/gendt.sh vivado_exported.xsa ./output/directory/ zynqmp  # Or "zynq" for Zynq 7000
+```
+
+** Vivado versions prior to 2026.2 **
+
+```bash
+git clone https://github.com/Xilinx/device-tree-xlnx ~/.cache/device-tree-xlnx -b xilinx_v2025.1 --depth 1
+source /installation/path/to/Vivado/2025.1/settings64.sh
 ./scripts/gendt.tcl vivado_exported.xsa ./output/directory/ -platform zynqmp  # Or "zynq" for Zynq 7000
 ```
 
@@ -89,7 +98,7 @@ Vivado only knows your PL/PS configuration *inside the SoC*. Therefore, the gene
 
 ```bash
 nix build .#nixosConfigurations.zynqmpboard.config.system.build.sdImage -vL
-zstdcat ./result/nixos-sd-image-24.05.20231222.6df37dc-aarch64-linux.img.zst | sudo dd of=/dev/mmcblk0 status=progress
+sudo dd if=./result/nixos-sd-image-*.img of=/dev/mmcblk0 status=progress
 ```
 
 ## Deploy to running systems

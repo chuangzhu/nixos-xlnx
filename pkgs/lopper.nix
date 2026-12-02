@@ -12,15 +12,15 @@
   packaging,
 }:
 
-buildPythonPackage {
+buildPythonPackage rec {
   pname = "lopper";
-  version = "0-unstable-2025-08-22";
+  version = "1.7.0";
 
   src = fetchFromGitHub {
     owner = "devicetree-org";
     repo = "lopper";
-    rev = "f93c309fd206525216d7a57eee010d698391efcf";
-    hash = "sha256-lbO2db35vjlLKnhmiDO1ydK0+eBu9gbmiR9Be5EC3Eo=";
+    rev = "v${version}";
+    hash = "sha256-BNAH6Mz8e/oa8hNH0qCNo7eKlgz7UUbcT0e5ZjYrUDc=";
   };
 
   propagatedBuildInputs = [
